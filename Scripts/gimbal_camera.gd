@@ -32,7 +32,6 @@ var player_input: PlayerInput
 @export var zoom_min: float = 2.0
 @export var zoom_max: float = 3.2
 
-# @todo eventually use zoom extents dict
 var zoom_extents: Dictionary[String, Vector2] = { ## Contains [param zoom_min] and [param zoom_max] values in a [Vector2].[codeblock]"extent_name": Vector2(min, max)[/codeblock]Used with [method GimbalCamera.set_zoom_extents].
 	"default": Vector2(2.6, 3.1),
 	"in_tube": Vector2(3.1, 3.6)
@@ -73,7 +72,7 @@ func set_new_target(new_target: Node3D, keep_global_transform: bool = true) -> v
 ## Sets [member Node3D.transform] to the [b]position[/b] of [param target].
 func _move_to_target() -> void:
 	if transform_to_target:
-		position = target.position
+		global_position = target.global_position
 
 
 ## Change [param zoom_min] and [param zoom_max] to value in [member GimbalCamera.zoom_extents] using [param extent_name]

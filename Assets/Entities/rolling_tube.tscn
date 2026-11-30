@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://siwcoymsd0o0" path="res://Scripts/Interaction/rolling_tube.gd" id="1_2ycoj"]
 [ext_resource type="Material" uid="uid://bgypqh65uj1mf" path="res://Assets/Materials/puzzle_material.tres" id="1_qscvo"]
 [ext_resource type="Script" uid="uid://ddxbnuhq2je6l" path="res://Scripts/Interaction/interactable.gd" id="2_hxu50"]
+[ext_resource type="Texture2D" uid="uid://b1g25hngbnvqj" path="res://Assets/Materials/Textures/Dev/Editor Icon/trimolt__0013_Door-rotate-copy.png" id="4_8hi65"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_njocx"]
+rough = true
+bounce = 0.4
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_q54yq"]
 height = 3.0
@@ -21,16 +26,18 @@ rings = 3
 radius = 0.15
 
 [node name="RollingTube" type="RigidBody3D" unique_id=1858389497 node_paths=PackedStringArray("entrance", "exit", "dolly")]
-axis_lock_linear_x = true
-axis_lock_linear_y = true
+collision_mask = 51
 axis_lock_linear_z = true
 axis_lock_angular_x = true
 axis_lock_angular_y = true
-axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_njocx")
+angular_damp = 3.0
 script = ExtResource("1_2ycoj")
 entrance = NodePath("TubeStart")
 exit = NodePath("TubeEnd")
 dolly = NodePath("CamDolly")
+force = 0.2
+exit_direction_similarity = 0.91
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1161846988]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
@@ -62,3 +69,12 @@ metadata/_custom_type_script = "uid://ddxbnuhq2je6l"
 shape = SubResource("SphereShape3D_q54yq")
 
 [node name="CamDolly" type="Node3D" parent="." unique_id=2142550869]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2074858649]
+layers = 524288
+pixel_size = 0.0005
+billboard = 1
+double_sided = false
+no_depth_test = true
+fixed_size = true
+texture = ExtResource("4_8hi65")

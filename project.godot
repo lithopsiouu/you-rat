@@ -23,6 +23,11 @@ config/icon="res://icon.svg"
 
 InteractionPrompt="*res://Scenes/Autoloaded/interaction_prompt.tscn"
 
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/note_tracker/plugin.cfg")
@@ -132,7 +137,7 @@ return={
 3d_physics/layer_1="Generic"
 3d_physics/layer_2="Ground"
 3d_physics/layer_3="Wall"
-3d_physics/layer_4="Climbable"
+3d_physics/layer_4="Layer 4"
 3d_physics/layer_5="Player"
 3d_physics/layer_6="NPC"
 3d_physics/layer_9="Interactable"
