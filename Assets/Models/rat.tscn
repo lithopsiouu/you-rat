@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b7nppdu6derxw"]
+
+[ext_resource type="PackedScene" uid="uid://5cd4il3m7vuy" path="res://Assets/Models/rat.glb" id="1_0dq1a"]
+[ext_resource type="Material" uid="uid://dero2i2k7x36v" path="res://Assets/Materials/player_material.tres" id="2_6gav7"]
+
+[node name="rat" unique_id=1017092745 instance=ExtResource("1_0dq1a")]
+
+[node name="Cube_002" parent="." index="0" unique_id=762430192]
+surface_material_override/0 = ExtResource("2_6gav7")
