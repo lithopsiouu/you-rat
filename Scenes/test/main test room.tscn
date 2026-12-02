@@ -181,8 +181,7 @@ texture = ExtResource("11_chm6s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.367278, -1.1920929e-07, -0.945048)
 
 [node name="GimbalCamera" parent="RigidBody3D" unique_id=681192686 node_paths=PackedStringArray("target") instance=ExtResource("7_of0ke")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.367, 0, -0.945)
-top_level = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00027799606, 1.1920929e-07, 4.798174e-05)
 target = NodePath("..")
 gimbal_min_x = -20.0
 gimbal_max_x = -35.0

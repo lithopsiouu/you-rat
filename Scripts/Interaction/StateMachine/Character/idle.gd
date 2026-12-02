@@ -23,5 +23,9 @@ func _start_climbing(_area: Area3D) -> void:
 func physics_update(_delta: float) -> void:
 	if input.jumping_pressed:
 		state_machine.change_state("jumping")
+		
 	elif abs(input.move_dir.length()) > 0.0:
 		state_machine.change_state("Walking")
+	
+	elif body.is_on_floor() == false:
+		state_machine.change_state("falling")

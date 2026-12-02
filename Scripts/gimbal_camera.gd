@@ -1,6 +1,6 @@
 class_name GimbalCamera extends Node3D
 
-@onready var gim: Node3D = %InnerGimbal ## Gimbal rotating on the [code]X[/code] axis.
+@onready var gim: SpringArm3D = %InnerGimbal ## A [SpringArm3D] rotating on the [code]X[/code] axis.
 @onready var cam: Camera3D = %Camera3D ## Camera of the [GimbalCamera].
 
 @export var target: Node3D
@@ -14,7 +14,7 @@ var player_input: PlayerInput
 @export_group("Use Start Orientation")
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var use_start_orientation: bool = false
 @export_custom(PROPERTY_HINT_NONE, "suffix:°") var start_x_rotation: float = -30.0
-@export_custom(PROPERTY_HINT_NONE, "suffix:m") var start_zoom: float = 2.8
+@export_custom(PROPERTY_HINT_RANGE, "0.0, 100.0, 0.5, suffix:%") var start_zoom: float = 50
 
 @export_subgroup("Speed")
 @export var speed_y = PI / 2 ## Speed of rotation on the [code]Y[/code] axis, multiplied by [code]delta[/code].
@@ -33,13 +33,17 @@ var player_input: PlayerInput
 @export var zoom_max: float = 3.2
 
 var zoom_extents: Dictionary[String, Vector2] = { ## Contains [param zoom_min] and [param zoom_max] values in a [Vector2].[codeblock]"extent_name": Vector2(min, max)[/codeblock]Used with [method GimbalCamera.set_zoom_extents].
-	"default": Vector2(2.6, 3.1),
+	"default": Vector2(2.8, 3.3),
 	"in_tube": Vector2(3.1, 3.6)
 }
 
 
 func _ready() -> void:
 	player_input = target.find_child("Components").find_child("PlayerInput")
+	
+	gim.rotation_degrees.x = start_x_rotation
+	start_zoom = start_zoom/100
+	set_zoom(start_zoom)
 
 
 func _process(delta: float) -> void:
@@ -91,12 +95,12 @@ func set_zoom_extents(extent_name: String) -> void:
 func set_zoom(value: float) -> void:
 	value = clampf(value, 0, 1)
 	
-	cam.position.z = lerp(zoom_min, zoom_max, value)
+	gim.spring_length = lerp(zoom_min, zoom_max, value)
 
 
 ## [b]Increase[/b] or [b]decrease[/b] [member Node3D.transform.z] (distance) of [param cam] clamped between [param zoom_min] and [param zoom_max].
 func mod_zoom(value: float) -> void:
-	cam.position.z += value
+	gim.spring_length += value
 	
 	if use_zoom_limits:
-		cam.position.z = clamp(cam.position.z, zoom_min, zoom_max)
+		gim.spring_length = clamp(gim.spring_length, zoom_min, zoom_max)

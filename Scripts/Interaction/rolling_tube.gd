@@ -6,6 +6,8 @@ var _character_state_machine: StateMachine ## [StateMachine] of the [param _held
 var _gim_cam: GimbalCamera ## [GimbalCamera] of the [b]player[/b].
 var _char_inpt: PlayerInput ## Input of the player.
 var inpt_vec3: Vector3 = Vector3.ZERO ## Input of the player as a [Vector3].
+var right_vector: Vector3 = Vector3.RIGHT ## Vector that points to the [b]right[/b] of the tube.
+var front_vector: Vector3 = Vector3.FORWARD ## Vector that points [b]forward[/b] to the tube.
 
 signal character_entered ## Emitted when a [CharacterBody3D] has entered the [RollingTube].
 signal character_exited ## Emitted when a [CharacterBody3D] has exited the [RollingTube].
@@ -23,6 +25,7 @@ signal character_exited ## Emitted when a [CharacterBody3D] has exited the [Roll
 
 @export_group("Exiting")
 @export var exit_time: float = 0.2 ## Time it takes to "move" from the center to either end.
+@export var exit_distance: float = 0.8 ## Amount to multiply exit distance by.
 @export_range(0.0, 1.0, 0.01) var exit_direction_similarity: float = 0.9 ## Amount of input direction similarity to either exit direction to begin exiting.
 var exit_timer: Timer ## Tracks time of exit.
 
@@ -34,6 +37,7 @@ func _ready() -> void:
 	exit_timer.one_shot = true
 	exit_timer.wait_time = exit_time
 	add_child(exit_timer)
+	
 	
 	entrance.interaction_completed.connect(_try_enter_body.bind(entrance))
 	exit.interaction_completed.connect(_try_enter_body.bind(exit))
@@ -60,18 +64,21 @@ func _try_enter_body(interactor: Interactor, area: Interactable) -> void:
 # @hack implement better, make rolling more responsive
 func _input(event: InputEvent) -> void:
 	if _held_character:
+		right_vector = Vector3.RIGHT.rotated(Vector3.UP, global_rotation.y)
+		front_vector = Vector3.FORWARD.rotated(Vector3.UP, global_rotation.y)
+		#print(front_vector)
 		
 		if _char_inpt:
 			if _char_inpt.move_dir.length() > 0.0:
 				inpt_vec3 = Vector3(_char_inpt.move_dir.x, 0.0, _char_inpt.move_dir.y)
 				
-				if abs(inpt_vec3.dot(Vector3.FORWARD)) > exit_direction_similarity:
-					if exit_timer.time_left > 0.0:
-						return # @todo add dolly zoom here
-					exit_timer.start()
+				if abs(inpt_vec3.dot(front_vector)) > exit_direction_similarity:
+					if exit_timer.time_left <= 0.0:
+						# @todo add dolly zoom here
+						exit_timer.start()
 				
-				elif abs(inpt_vec3.dot(Vector3.RIGHT)) > (1 - exit_direction_similarity):
-					apply_impulse(Vector3(_get_input_dot_to_move() * force, 0, 0))
+				elif abs(inpt_vec3.dot(right_vector)) > (1 - exit_direction_similarity):
+					apply_impulse(right_vector * force * inpt_vec3)
 			
 			else:
 				exit_timer.stop()
@@ -81,11 +88,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _get_input_dot_to_exit() -> float:
-	return inpt_vec3.dot(Vector3.FORWARD)
+	return inpt_vec3.dot(front_vector)
 
 
 func _get_input_dot_to_move() -> float:
-	return inpt_vec3.dot(Vector3.RIGHT)
+	return inpt_vec3.dot(right_vector)
 
 
 func _try_get_state_machine() -> bool:
@@ -115,12 +122,19 @@ func _visualize_exit() -> void:
 
 
 func _exit_tube(area: Interactable) -> void:
+	var exit_dir: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, global_rotation.y) * exit_distance
+	
 	character_exited.emit(_held_character)
-	_held_character.global_position = area.global_position
+	if area.name == "TubeStart":
+		_held_character.global_position = area.global_position - exit_dir
+	else:
+		_held_character.global_position = area.global_position + exit_dir
+	
 	_held_character.visible = true
 	
 	_retarget_cam(_held_character, false)
-	_character_state_machine.change_state("idle")
+	_character_state_machine.change_state("Falling")
+	_held_character.force_update_transform()
 	
 	_held_character = null
 	_character_state_machine = null

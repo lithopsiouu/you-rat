@@ -27,8 +27,6 @@ radius = 0.15
 
 [node name="RollingTube" type="RigidBody3D" unique_id=1858389497 node_paths=PackedStringArray("entrance", "exit", "dolly")]
 collision_mask = 51
-axis_lock_linear_z = true
-axis_lock_angular_x = true
 axis_lock_angular_y = true
 physics_material_override = SubResource("PhysicsMaterial_njocx")
 angular_damp = 3.0
@@ -37,6 +35,7 @@ entrance = NodePath("TubeStart")
 exit = NodePath("TubeEnd")
 dolly = NodePath("CamDolly")
 force = 0.2
+exit_distance = 0.5
 exit_direction_similarity = 0.91
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1161846988]

@@ -36,6 +36,7 @@ func physics_update(_delta: float) -> void:
 			
 		else:
 			state_machine.change_state("Idle")
+		
 	elif _jump_pressed and _can_jump:
 		state_machine.change_state("Jumping")
 	else:

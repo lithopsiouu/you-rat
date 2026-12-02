@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://schttkgm837d"]
+
+[ext_resource type="Texture2D" uid="uid://lt8qm5c2bi8" path="res://Assets/Materials/Textures/Dev/grid_concrete_tiled.png" id="1_4ttfl"]
+
+[resource]
+blend_mode = 1
+specular_mode = 1
+albedo_texture = ExtResource("1_4ttfl")
+uv1_triplanar = true
