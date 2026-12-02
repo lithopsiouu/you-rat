@@ -7,7 +7,7 @@ class_name Walking extends State
 @export var rotator: RotateToVelocity ## Node that rotates the [param body] to velocity.
 
 @export_subgroup("Walking Settings")
-@export var move_speed: float = 0.8 ## Speed at which the body moves.
+@export var move_speed: float = 1.5 ## Speed at which the body moves.
 
 func enter() -> void:
 	check_valid_node(body)
@@ -28,13 +28,12 @@ func physics_update(_delta: float) -> void:
 		
 	else:
 		state_machine.change_state("Falling")
-	
 
 ## Sets [RigidBody3D.velocity] to [param dir] times [param speed] plus [code]gravity[/code].
 func move(dir: Vector2) -> void:
 	var move_vel: Vector3 = Vector3(dir.x, 0.0, dir.y) * move_speed
-	var force: Vector3 = move_vel + body.get_gravity()
+	#var force: Vector3 = move_vel + body.get_gravity()
 	
-	body.velocity = force
+	body.velocity = move_vel
 	
 	body.move_and_slide()

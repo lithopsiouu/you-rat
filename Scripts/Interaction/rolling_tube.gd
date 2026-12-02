@@ -59,24 +59,25 @@ func _try_enter_body(interactor: Interactor, area: Interactable) -> void:
 
 # @hack implement better, make rolling more responsive
 func _input(event: InputEvent) -> void:
-	
-	if _char_inpt:
-		if _char_inpt.move_dir.length() > 0.0:
-			inpt_vec3 = Vector3(_char_inpt.move_dir.x, 0.0, _char_inpt.move_dir.y)
-			
-			if abs(inpt_vec3.dot(Vector3.FORWARD)) > exit_direction_similarity:
-				if exit_timer.time_left > 0.0:
-					return # @todo add dolly zoom here
-				exit_timer.start()
-			
-			elif abs(inpt_vec3.dot(Vector3.RIGHT)) > (1 - exit_direction_similarity):
-				apply_impulse(Vector3(_get_input_dot_to_move() * force, 0, 0))
+	if _held_character:
 		
-		else:
-			exit_timer.stop()
-	
-	if Input.is_action_just_pressed("return"):
-		_exit_tube(exit)
+		if _char_inpt:
+			if _char_inpt.move_dir.length() > 0.0:
+				inpt_vec3 = Vector3(_char_inpt.move_dir.x, 0.0, _char_inpt.move_dir.y)
+				
+				if abs(inpt_vec3.dot(Vector3.FORWARD)) > exit_direction_similarity:
+					if exit_timer.time_left > 0.0:
+						return # @todo add dolly zoom here
+					exit_timer.start()
+				
+				elif abs(inpt_vec3.dot(Vector3.RIGHT)) > (1 - exit_direction_similarity):
+					apply_impulse(Vector3(_get_input_dot_to_move() * force, 0, 0))
+			
+			else:
+				exit_timer.stop()
+		
+		if Input.is_action_just_pressed("return"):
+			_exit_tube(exit)
 
 
 func _get_input_dot_to_exit() -> float:

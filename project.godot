@@ -44,6 +44,7 @@ folder_colors={
 [global_group]
 
 Player="Used by the Player Node ONLY"
+ClimbArea="Defines an area of wall which is climbable"
 
 [input]
 

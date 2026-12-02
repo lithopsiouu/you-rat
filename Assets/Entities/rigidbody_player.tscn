@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bpqpjy8fcgewn"]
 
-[ext_resource type="Material" uid="uid://dero2i2k7x36v" path="res://Assets/Materials/player_material.tres" id="1_jmjd3"]
 [ext_resource type="Script" uid="uid://disy7vfpou6kx" path="res://Scripts/Interaction/player_input.gd" id="3_twv4y"]
 [ext_resource type="Script" uid="uid://q3q2nmv7strx" path="res://Scripts/Utility/rotate_to_velocity.gd" id="3_vghrk"]
 [ext_resource type="Script" uid="uid://cotfsu52ght42" path="res://Scripts/Interaction/interactor.gd" id="4_twv4y"]
@@ -12,50 +11,38 @@
 [ext_resource type="Script" uid="uid://01ga8bbfkunt" path="res://Scripts/Interaction/StateMachine/Character/falling.gd" id="10_1kggj"]
 [ext_resource type="Script" uid="uid://cggutx8t7paof" path="res://Scripts/Interaction/StateMachine/Character/jumping.gd" id="10_y5fkf"]
 [ext_resource type="Script" uid="uid://ddahjqj87whn7" path="res://Scripts/Interaction/StateMachine/Character/blocked.gd" id="12_xmvst"]
+[ext_resource type="Script" uid="uid://7c54lgalju7" path="res://Scripts/Interaction/StateMachine/Character/climbing.gd" id="13_611db"]
 [ext_resource type="PackedScene" uid="uid://b7nppdu6derxw" path="res://Assets/Models/rat.tscn" id="13_nw6uy"]
+[ext_resource type="Script" uid="uid://nkprtnxacj4t" path="res://Scripts/Interaction/climb_detector.gd" id="15_owquo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_b2tom"]
 radius = 0.05
-
-[sub_resource type="PrismMesh" id="PrismMesh_yymxo"]
-material = ExtResource("1_jmjd3")
-left_to_right = 0.2
-size = Vector3(0.3, 0.2, 0.2)
-
-[sub_resource type="SphereMesh" id="SphereMesh_x54xf"]
-radius = 0.05
-height = 0.1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_6pr0x"]
 height = 0.25
 radius = 0.4
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_owquo"]
+radius = 0.05
+height = 0.1875
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=393314524 groups=["Player"]]
 process_mode = 3
 collision_layer = 16
-collision_mask = 39
+collision_mask = 1063
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 wall_min_slide_angle = 0.7853982
-floor_stop_on_slope = false
-floor_constant_speed = true
-floor_block_on_wall = false
+floor_max_angle = 0.9075712
 platform_floor_layers = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=398310535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("SphereShape3D_b2tom")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1192965354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-visible = false
-mesh = SubResource("PrismMesh_yymxo")
-skeleton = NodePath("")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=435396492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.096052, -0.0432466, 0)
-mesh = SubResource("SphereMesh_x54xf")
+[node name="rat" parent="." unique_id=1017092745 instance=ExtResource("13_nw6uy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.25, 0, 0)
 
 [node name="Components" type="Node" parent="." unique_id=1355332539]
 
@@ -94,18 +81,19 @@ texture = ExtResource("7_vghrk")
 [node name="StateMachine" type="Node" parent="." unique_id=1257442853 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("7_51qsa")
 initial_state = NodePath("Idle")
+print_state_change = true
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=993901243 node_paths=PackedStringArray("body", "input")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=993901243 node_paths=PackedStringArray("body", "input", "climb_detector")]
 script = ExtResource("8_vghrk")
 body = NodePath("../..")
 input = NodePath("../../Components/PlayerInput")
+climb_detector = NodePath("../../ClimbDetector")
 
 [node name="Walking" type="Node" parent="StateMachine" unique_id=401494154 node_paths=PackedStringArray("body", "input", "rotator")]
 script = ExtResource("9_vghrk")
 body = NodePath("../..")
 input = NodePath("../../Components/PlayerInput")
 rotator = NodePath("../../Components/RotateToVelocity")
-move_speed = 1.5
 metadata/_custom_type_script = "uid://cvpyonm16wyst"
 
 [node name="Falling" type="Node" parent="StateMachine" unique_id=868240921 node_paths=PackedStringArray("body", "input", "rotator", "coyote")]
@@ -130,5 +118,19 @@ body = NodePath("../..")
 input = NodePath("../../Components/PlayerInput")
 metadata/_custom_type_script = "uid://ddahjqj87whn7"
 
-[node name="rat" parent="." unique_id=1017092745 instance=ExtResource("13_nw6uy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.25, 0, 0)
+[node name="Climbing" type="Node" parent="StateMachine" unique_id=524128920 node_paths=PackedStringArray("body", "input", "climb_detector")]
+script = ExtResource("13_611db")
+body = NodePath("../..")
+input = NodePath("../../Components/PlayerInput")
+climb_detector = NodePath("../../ClimbDetector")
+metadata/_custom_type_script = "uid://7c54lgalju7"
+
+[node name="ClimbDetector" type="Area3D" parent="." unique_id=1365122623]
+collision_layer = 0
+collision_mask = 1024
+script = ExtResource("15_owquo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClimbDetector" unique_id=160044148]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.03125, 0.125, 0)
+shape = SubResource("CapsuleShape3D_owquo")
+debug_color = Color(0.5954997, 0.5334023, 0.33100933, 0.41960785)

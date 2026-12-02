@@ -50,7 +50,7 @@ func move(dir: Vector2, _delta: float) -> void:
 	body.velocity = Vector3(force.x, move_toward(body.velocity.y, force.y, _delta * jump_decay), force.z)
 	
 	body.move_and_slide()
-	print(body.velocity.y)
+	#print(body.velocity.y)
 
 func _unignore_floor() -> void:
 	_floor_ignored = false
