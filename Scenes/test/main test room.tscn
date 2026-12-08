@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://dhkg76swrqepp" path="res://Assets/Materials/climbable_material.tres" id="9_6pr0x"]
 [ext_resource type="Material" uid="uid://brx2jluqhii8i" path="res://Assets/Materials/interaction.tres" id="9_t768u"]
 [ext_resource type="Script" uid="uid://ddxbnuhq2je6l" path="res://Scripts/Interaction/interactable.gd" id="10_chm6s"]
+[ext_resource type="PackedScene" uid="uid://uv6miw8x80s3" path="res://Assets/Entities/bounce_pad_path.tscn" id="10_t768u"]
 [ext_resource type="Texture2D" uid="uid://bcsf3aibkd3qp" path="res://Assets/Materials/Textures/Dev/Editor Icon/trimolt__0007_interaction-copy-2.png" id="11_chm6s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xornj"]
@@ -39,6 +40,13 @@ radius = 0.25
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_of0ke"]
 size = Vector3(0.125, 3.6932373, 2.934082)
+
+[sub_resource type="Curve3D" id="Curve3D_chm6s"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 1.445, 0, 0, 0, 0, 0, 0.045, 0, 0, 0, 0, 1.4387807, 1.1456833, -0.6193404),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
 
 [node name="Node3D" type="Node3D" unique_id=948944063]
 
@@ -223,3 +231,12 @@ collision_layer = 4
 collision_mask = 17
 size = Vector3(0.5, 4, 3.125)
 material = ExtResource("9_6pr0x")
+
+[node name="BouncePadPath" parent="." unique_id=2092850627 instance=ExtResource("10_t768u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 3.483)
+tween_trans = 8
+use_arc_peak = false
+arc_peak = 0.7
+
+[node name="Path3D" type="Path3D" parent="BouncePadPath" unique_id=1443001680]
+curve = SubResource("Curve3D_chm6s")

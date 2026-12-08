@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dby4dt05yeckx"]
 
-[ext_resource type="Script" uid="uid://siwcoymsd0o0" path="res://Scripts/Interaction/rolling_tube.gd" id="1_2ycoj"]
+[ext_resource type="Script" uid="uid://siwcoymsd0o0" path="res://Scripts/Interaction/Puzzle/rolling_tube.gd" id="1_2ycoj"]
 [ext_resource type="Material" uid="uid://bgypqh65uj1mf" path="res://Assets/Materials/puzzle_material.tres" id="1_qscvo"]
 [ext_resource type="Script" uid="uid://ddxbnuhq2je6l" path="res://Scripts/Interaction/interactable.gd" id="2_hxu50"]
 [ext_resource type="Texture2D" uid="uid://b1g25hngbnvqj" path="res://Assets/Materials/Textures/Dev/Editor Icon/trimolt__0013_Door-rotate-copy.png" id="4_8hi65"]
@@ -29,7 +29,7 @@ radius = 0.15
 collision_mask = 51
 axis_lock_angular_y = true
 physics_material_override = SubResource("PhysicsMaterial_njocx")
-angular_damp = 3.0
+angular_damp = 2.0
 script = ExtResource("1_2ycoj")
 entrance = NodePath("TubeStart")
 exit = NodePath("TubeEnd")

@@ -25,7 +25,10 @@ sky_material = SubResource("ProceduralSkyMaterial_i3hpv")
 background_mode = 2
 sky = SubResource("Sky_le6gg")
 tonemap_mode = 2
+tonemap_exposure = 0.6
 glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.3416, 0.44448665, 0.61, 1)
 
 [sub_resource type="TorusMesh" id="TorusMesh_pxftf"]
 material = ExtResource("8_5okdu")
@@ -37,6 +40,9 @@ ring_segments = 6
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_q3ujh"]
 height = 0.25
 radius = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2gam4"]
+size = Vector3(0.1, 1.1, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q54yq"]
 size = Vector3(0.1, 2.7, 2.2)
@@ -310,7 +316,6 @@ texture = ExtResource("10_og06j")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1119997385]
 transform = Transform3D(-0.90725756, 0.28237754, -0.3116836, -0.15958127, 0.45453903, 0.8763151, 0.3891241, 0.84478223, -0.36732185, 0, 0, 0)
 light_color = Color(1, 1, 0.921569, 1)
-light_energy = 0.9
 shadow_enabled = true
 directional_shadow_max_distance = 10.0
 
@@ -343,8 +348,8 @@ collision_layer = 1024
 collision_mask = 48
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ClimbArea" unique_id=1523609195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1500001, -0.049999952, 1.1920929e-07)
-shape = SubResource("BoxShape3D_q54yq")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1500001, -0.049999833, 2.3841858e-07)
+shape = SubResource("BoxShape3D_2gam4")
 debug_color = Color(1.353256, 0.90830946, 0, 0.78431374)
 
 [node name="ClimbArea2" type="Area3D" parent="." unique_id=936674221]
