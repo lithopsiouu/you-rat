@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://ddahjqj87whn7" path="res://Scripts/Interaction/StateMachine/Character/blocked.gd" id="12_xmvst"]
 [ext_resource type="Script" uid="uid://7c54lgalju7" path="res://Scripts/Interaction/StateMachine/Character/climbing.gd" id="13_611db"]
 [ext_resource type="PackedScene" uid="uid://b7nppdu6derxw" path="res://Assets/Models/rat.tscn" id="13_nw6uy"]
+[ext_resource type="Script" uid="uid://bfgyo4fwaw3gj" path="res://Scripts/Interaction/StateMachine/Character/bouncing.gd" id="14_owquo"]
 [ext_resource type="Script" uid="uid://nkprtnxacj4t" path="res://Scripts/Interaction/climb_detector.gd" id="15_owquo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_b2tom"]
@@ -130,6 +131,14 @@ body = NodePath("../..")
 input = NodePath("../../Components/PlayerInput")
 climb_detector = NodePath("../../ClimbDetector")
 metadata/_custom_type_script = "uid://7c54lgalju7"
+
+[node name="Bouncing" type="Node" parent="StateMachine" unique_id=2021825088 node_paths=PackedStringArray("body", "input", "rotator", "coyote")]
+script = ExtResource("14_owquo")
+body = NodePath("../..")
+input = NodePath("../../Components/PlayerInput")
+rotator = NodePath("../../Components/RotateToVelocity")
+coyote = NodePath("../../Components/CoyoteTime")
+metadata/_custom_type_script = "uid://bfgyo4fwaw3gj"
 
 [node name="ClimbDetector" type="Area3D" parent="." unique_id=1365122623]
 collision_layer = 0

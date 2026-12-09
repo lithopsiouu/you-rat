@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dvfygxeho6jo3"]
+
+[ext_resource type="Script" uid="uid://d1vors7s5jajv" path="res://Scripts/Interaction/Puzzle/bounce_pad_velocity.gd" id="1_x42a8"]
+[ext_resource type="Material" uid="uid://br22d348tau4o" path="res://Assets/Materials/dev_red.tres" id="2_155m7"]
+[ext_resource type="Material" uid="uid://c2g53uks7d550" path="res://Assets/Materials/dev_dark_small.tres" id="3_togq7"]
+[ext_resource type="Texture2D" uid="uid://bcsf3aibkd3qp" path="res://Assets/Materials/Textures/Dev/Editor Icon/trimolt__0007_interaction-copy-2.png" id="4_1o47f"]
+[ext_resource type="Script" uid="uid://puvk2favo8qx" path="res://Scripts/Utility/Visualizer/bounce_pad_visualizer.gd" id="5_155m7"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_erklb"]
+height = 0.2
+radius = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hbxyt"]
+material = ExtResource("2_155m7")
+top_radius = 0.1
+bottom_radius = 0.18
+height = 0.025
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5t2gr"]
+material = ExtResource("3_togq7")
+top_radius = 0.2
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 16
+
+[node name="BouncePadVelocity" type="Area3D" unique_id=248195592]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_x42a8")
+metadata/_custom_type_script = "uid://d1vors7s5jajv"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1659901264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099658206, 0)
+shape = SubResource("CylinderShape3D_erklb")
+
+[node name="PadHead" type="MeshInstance3D" parent="." unique_id=1068541435]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_hbxyt")
+
+[node name="PadBody" type="MeshInstance3D" parent="." unique_id=1202528507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+mesh = SubResource("CylinderMesh_5t2gr")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=214680481]
+layers = 524288
+pixel_size = 0.0005
+billboard = 1
+double_sided = false
+no_depth_test = true
+fixed_size = true
+texture = ExtResource("4_1o47f")
+
+[node name="BouncePadVisualizer" type="Node3D" parent="." unique_id=1051177642 node_paths=PackedStringArray("parent_node")]
+script = ExtResource("5_155m7")
+parent_node = NodePath("..")
+metadata/_custom_type_script = "uid://puvk2favo8qx"
+
+[node name="@RayCast3D@63006" type="RayCast3D" parent="BouncePadVisualizer" unique_id=457132758]
+target_position = Vector3(0, 0.5, 0)
+debug_shape_custom_color = Color(0.54509807, 0, 0, 0.5)
+debug_shape_thickness = 5

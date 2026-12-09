@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cyg20dvv5m0qi"]
 
 [ext_resource type="Script" uid="uid://ct3vj3jyd6a5s" path="res://Scripts/gimbal_camera.gd" id="1_gf4iu"]
+[ext_resource type="Script" uid="uid://jue1ctes71ax" path="res://Scripts/Utility/move_toward.gd" id="2_rl166"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q54yq"]
+custom_solver_bias = 0.08
 radius = 0.1
 
 [node name="GimbalCamera" type="Node3D" unique_id=1012563918]
@@ -21,8 +23,21 @@ collision_mask = 38
 shape = SubResource("SphereShape3D_q54yq")
 spring_length = 2.8
 
-[node name="Camera3D" type="Camera3D" parent="InnerGimbal" unique_id=1717245231]
+[node name="CamTarget" type="Node3D" parent="InnerGimbal" unique_id=1305241798]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1717245231]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+top_level = true
 cull_mask = 524287
 current = true
 fov = 32.0
+
+[node name="MoveToward" type="Node" parent="Camera3D" unique_id=1161163694 node_paths=PackedStringArray("towards_node", "target")]
+script = ExtResource("2_rl166")
+towards_node = NodePath("../../InnerGimbal/CamTarget")
+move_speed = 8.0
+follow_rotation = true
+rotation_speed = 0.0
+target = NodePath("..")
+metadata/_custom_type_script = "uid://jue1ctes71ax"

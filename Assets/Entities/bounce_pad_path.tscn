@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://uv6miw8x80s3"]
 
-[ext_resource type="Script" uid="uid://cohvw80n8xon2" path="res://Scripts/Interaction/Puzzle/bounce_pad.gd" id="1_23q8l"]
+[ext_resource type="Script" uid="uid://cohvw80n8xon2" path="res://Scripts/Interaction/Puzzle/bounce_pad_path.gd" id="1_23q8l"]
 [ext_resource type="Material" uid="uid://br22d348tau4o" path="res://Assets/Materials/dev_red.tres" id="3_4xogq"]
 [ext_resource type="Texture2D" uid="uid://bcsf3aibkd3qp" path="res://Assets/Materials/Textures/Dev/Editor Icon/trimolt__0007_interaction-copy-2.png" id="4_23q8l"]
 [ext_resource type="Material" uid="uid://c2g53uks7d550" path="res://Assets/Materials/dev_dark_small.tres" id="4_mking"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_q54yq"]
 height = 0.2
-radius = 0.1
+radius = 0.2
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_q54yq"]
 material = ExtResource("3_4xogq")

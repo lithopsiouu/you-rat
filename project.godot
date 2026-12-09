@@ -28,6 +28,11 @@ InteractionPrompt="*res://Scenes/Autoloaded/interaction_prompt.tscn"
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/ogv/encoding_speed=3
+movie_writer/movie_file="C:/Users/joshg/Documents/godot_gamefiles/you-rat/movies/dev/bouncers.avi"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/note_tracker/plugin.cfg")
